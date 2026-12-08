@@ -9,7 +9,7 @@
 <script
   src="/index.js"
   id="thingyformyring"
-  data-members="ZR zundamon.lives-in-the.cloud"
+  data-members="ZR zundamon-proudly-uses.creative-words.se"
   defer>
 </script>
 
@@ -504,19 +504,19 @@ html.widget-mode #widget-image {
           <map name="image-map">
 
             <area target="_blank" alt="prev" title="prev"
-              href="https://zundamon.lives-in-the.cloud/?ZR-previous"
+              href="https://zundamon-proudly-uses.creative-words.se/?ZR-previous"
               coords="128,134,199,207" shape="rect">
 
             <area target="_blank" alt="rand" title="rand"
-              href="https://zundamon.lives-in-the.cloud/?random"
+              href="https://zundamon-proudly-uses.creative-words.se/?random"
               coords="219,124,282,210" shape="rect">
 
             <area target="_blank" alt="next" title="next"
-              href="https://zundamon.lives-in-the.cloud/?ZR-next"
+              href="https://zundamon-proudly-uses.creative-words.se/?ZR-next"
               coords="301,140,371,203" shape="rect">
 
             <area target="_blank" alt="index" title="index"
-              href="https://zundamon.lives-in-the.cloud/"
+              href="https://zundamon-proudly-uses.creative-words.se/"
               coords="208,214,291,297" shape="rect">
 
           </map>
@@ -634,7 +634,7 @@ const MEMBERS = [
   {
     badge: "/88x31.png",
     name: "ZUNDAring",
-    url: "https://zundamon.lives-in-the.cloud",
+    url: "https://zundamon-proudly-uses.creative-words.se",
     description: "Webring for ZUNDAMON fans"
   },
 ];
@@ -689,7 +689,7 @@ const textWidgetCode = document.getElementById("text-widget-code");
 const textWidgetPreview = document.getElementById("text-widget-preview");
 
 function makeTextWidget(slug) {
-  const base = "https://zundamon.lives-in-the.cloud/";
+  const base = "https://zundamon-proudly-uses.creative-words.se/";
   const previous = base + "?" + encodeURIComponent(slug) + "-previous";
   const next = base + "?" + encodeURIComponent(slug) + "-next";
   const random = base + "?random";
@@ -708,7 +708,7 @@ function makeTextWidget(slug) {
 
 function generateWidgetCodes() {
   const slug = cleanSlug(slugInput.value);
-  const base = "https://zundamon.lives-in-the.cloud/";
+  const base = "https://zundamon-proudly-uses.creative-words.se/";
 
   imageWidgetCode.textContent =
 `<iframe
@@ -889,13 +889,13 @@ if (params.has("widget")) {
     areas.forEach(area => {
       if (area.alt === "prev") {
         area.href =
-          "https://zundamon.lives-in-the.cloud/?" +
+          "https://zundamon-proudly-uses.creative-words.se/?" +
           encodeURIComponent(safeSlug) + "-previous";
       }
 
       if (area.alt === "next") {
         area.href =
-          "https://zundamon.lives-in-the.cloud/?" +
+          "https://zundamon-proudly-uses.creative-words.se/?" +
           encodeURIComponent(safeSlug) + "-next";
       }
     });
