@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZUNDAring</title>
+
+<script
+  src="https://drawer5740.github.io/script4ring/main.js"
+  id="script4link"
+  data-members="ZR zundamon.lives-in-the.cloud"
+  defer>
+</script>
+
+<link rel="icon" href="/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png">
+<meta name="theme-color" content="#956fb8">
+
+<style>
+:root {
+  --bg: #956fb8;
+  --dots: #8865ad;
+  --dark: #627478;
+  --light: #c0fc8a;
+  --green: #769839;
+  --text: #211b29;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: radial-gradient(circle, var(--dots) 5px, transparent 5.5px);
+  background-size: 34px 34px;
+  color: var(--text);
+  font: 15px/1.7 Verdana, sans-serif;
+}
+
+header {
+  background: var(--dark);
+  color: white;
+  padding: 16px max(20px, calc((100% - 760px) / 2));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+header img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+main {
+  max-width: 760px;
+  width: calc(100% - 36px);
+  margin: auto;
+  padding: 22px 0;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-bottom: 2px solid var(--green);
+  margin-bottom: 22px;
+}
+
+nav button {
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  background: none;
+  color: #292330;
+  font: bold 14px Verdana;
+  cursor: pointer;
+}
+
+nav button[aria-selected="true"] {
+  color: #263a25;
+  border-bottom-color: var(--light);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 22px 0 10px;
+}
+
+h3 {
+  font-size: 17px;
+}
+
+a {
+  color: #344c29;
+}
+
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 22px;
+  align-items: start;
+}
+
+.home-content {
+  min-width: 0;
+}
+
+.side {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding-top: 8px;
+  min-width: 0;
+}
+
+.side iframe {
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  height: 180px;
+  border: 0;
+}
+
+.side img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget-container {
+  position: relative;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+}
+
+.widget {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+#widget-press {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  z-index: 2;
+  background: rgba(48, 88, 165, .28);
+  mix-blend-mode: multiply;
+}
+
+#widget-press.active {
+  display: block;
+}
+
+.code-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.code-title h2 {
+  font-size: 17px;
+}
+
+.copy {
+  padding: 6px 12px;
+  border: 1px solid var(--green);
+  background: var(--light);
+  color: #24351c;
+  font: bold 12px Verdana;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 12px;
+  background: #eee6f5;
+  border: 1px solid var(--green);
+  color: #211b29;
+  font: 12px/1.6 Consolas, monospace;
+  white-space: pre;
+}
+
+.note {
+  color: #392d43;
+  font-size: 12px;
+}
+
+.slug-input {
+  width: 100%;
+  max-width: 320px;
+  padding: 8px;
+  border: 1px solid var(--green);
+  background: #eee6f5;
+  color: var(--text);
+  font: 14px Verdana;
+}
+
+.text-widget {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font: bold 15px Verdana, sans-serif;
+}
+
+.text-widget a {
+  color: #344c29;
+  text-decoration: none;
+}
+
+.text-widget a:hover {
+  color: #263a25;
+  text-decoration: underline;
+}
+
+.member {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--green);
+}
+
+.member img {
+  width: 88px;
+  height: 31px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.member a {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.member p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #382d43;
+}
+
+#join {
+  width: 100%;
+  background: #fff;
+  padding: 12px;
+}
+
+#join iframe {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 100px;
+  border: 0;
+  background: #fff;
+}
+
+.pet {
+  display: block;
+  width: 80px;
+  max-width: 100%;
+  max-height: 120px;
+  object-fit: contain;
+  margin: 12px auto 25px;
+  cursor: pointer;
+  transform-origin: bottom center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  touch-action: manipulation;
+}
+
+.pet:focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: 5px;
+}
+
+.pet.jump {
+  animation: pet-hop 650ms cubic-bezier(.22,.8,.3,1) both;
+}
+
+.pet.busy {
+  pointer-events: none;
+  cursor: default;
+}
+
+@keyframes pet-hop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  12% {
+    transform: translateY(2px) scale(1.08,.88);
+  }
+
+  35% {
+    transform: translateY(-12px) scale(.97,1.04);
+  }
+
+  58% {
+    transform: translateY(-29px) scale(1);
+  }
+
+  72% {
+    transform: translateY(-25px) scale(1);
+  }
+
+  88% {
+    transform: translateY(2px) scale(1.09,.90);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.heart {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  color: #ff334f;
+  font-family: Verdana, sans-serif;
+  line-height: 1;
+  animation: heart-float 1000ms ease-out forwards;
+}
+
+@keyframes heart-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(.5);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translate(0, -8px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), -100px) scale(.7);
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 14px 18px;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  main {
+    width: calc(100% - 32px);
+    padding: 18px 0;
+  }
+
+  .home {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .side iframe {
+    width: 180px;
+    height: 180px;
+  }
+
+  pre {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  main {
+    width: calc(100% - 24px);
+  }
+
+  nav {
+    gap: 16px;
+  }
+
+  nav button {
+    font-size: 13px;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet.jump,
+  .heart {
+    animation-duration: 1ms;
+  }
+}
+
+html.widget-mode,
+html.widget-mode body {
+  width: max-content;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+html.widget-mode body {
+  overflow: hidden;
+}
+
+html.widget-mode header,
+html.widget-mode main,
+html.widget-mode .pet {
+  display: none !important;
+}
+
+html.widget-mode #widget-container {
+  display: block;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+}
+
+html.widget-mode #widget-image {
+  display: block;
+  max-width: none;
+  width: auto;
+  height: auto;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="/logo.png" alt="">
+  <h1>ZUNDAring</h1>
+</header>
+
+<main>
+
+  <nav aria-label="Navigation" role="tablist">
+    <button data-tab="home" role="tab" aria-selected="true">Home</button>
+    <button data-tab="members" role="tab" aria-selected="false">Members</button>
+    <button data-tab="join" role="tab" aria-selected="false">Join</button>
+    <button data-tab="extra" role="tab" aria-selected="false">Extra stuff</button>
+  </nav>
+
+  <section id="home" role="tabpanel">
+
+    <div class="home">
+
+      <div class="home-content">
+
+        <h1>About</h1>
+        <p>this site is for zundamon enthusiasts and enjoyers</p>
+
+        <h2>Widget preview</h2>
+
+        <div id="widget-container">
+
+          <img
+            class="widget"
+            id="widget-image"
+            src="/widget.png"
+            usemap="#image-map"
+            alt="ZUNDAring widget"
+            draggable="false">
+
+          <div id="widget-press" aria-hidden="true"></div>
+
+          <map name="image-map">
+
+            <area target="_blank" alt="prev" title="prev"
+              href="https://zundamon.lives-in-the.cloud/?ZR-previous"
+              coords="128,134,199,207" shape="rect">
+
+            <area target="_blank" alt="rand" title="rand"
+              href="https://zundamon.lives-in-the.cloud/?random"
+              coords="219,124,282,210" shape="rect">
+
+            <area target="_blank" alt="next" title="next"
+              href="https://zundamon.lives-in-the.cloud/?ZR-next"
+              coords="301,140,371,203" shape="rect">
+
+            <area target="_blank" alt="index" title="index"
+              href="https://zundamon.lives-in-the.cloud/"
+              coords="208,214,291,297" shape="rect">
+
+          </map>
+
+        </div>
+
+        <h2>Widget code generator</h2>
+        <p>Enter your member slug to generate your widget codes.</p>
+
+        <label for="widget-slug">Your slug</label>
+        <br>
+        <input
+          class="slug-input"
+          id="widget-slug"
+          type="text"
+          placeholder="your-slug"
+          autocomplete="off"
+          spellcheck="false">
+
+        <div class="code-title">
+          <h2>Image widget</h2>
+          <button class="copy" id="copy-image">Copy</button>
+        </div>
+
+        <pre><code id="image-widget-code"></code></pre>
+
+        <h2>Text-only widget</h2>
+
+        <div id="text-widget-preview" class="text-widget"></div>
+
+        <div class="code-title">
+          <h2>Text widget code</h2>
+          <button class="copy" id="copy-text">Copy</button>
+        </div>
+
+        <pre><code id="text-widget-code"></code></pre>
+
+      </div>
+
+      <aside class="side">
+
+        <a href="https://evehibi.nekoweb.org/ringlink/info.html"
+           target="_blank" rel="noopener noreferrer">
+          <img
+            src="https://evehibi.nekoweb.org/ringlink/button.gif"
+            alt="Ringlink - advertise your webring!">
+        </a>
+
+        <iframe
+          src="https://evehibi.nekoweb.org/ringlink/"
+          name="ringlink"
+          title="Ringlink"
+          width="180"
+          height="180"
+          loading="lazy">
+        </iframe>
+
+        <iframe
+          src="https://nvlk.dimden.dev/"
+          name="neolink"
+          title="Neolink"
+          width="180"
+          height="180"
+          loading="lazy">
+        </iframe>
+
+      </aside>
+
+    </div>
+
+  </section>
+
+  <section id="members" role="tabpanel" hidden>
+    <div id="member-list"></div>
+  </section>
+
+  <section id="join" role="tabpanel" hidden>
+
+    <iframe
+      data-tally-src="https://tally.so/embed/RWMgZ4?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=0&amp;dynamicHeight=1"
+      loading="lazy"
+      width="100%"
+      height="100"
+      frameborder="0"
+      marginheight="0"
+      marginwidth="0"
+      title="Zundajoin">
+    </iframe>
+
+  </section>
+
+  <section id="extra" role="tabpanel" hidden>
+
+    <h1>Featured in</h1>
+
+    <ul>
+      <li>on ringlink</li>
+    </ul>
+
+  </section>
+
+</main>
+
+<img
+  class="pet"
+  id="pet"
+  src="/zundamon1.png"
+  alt="Zundamon"
+  role="button"
+  tabindex="0"
+  aria-label="Click Zundamon for a surprise">
+
+<script>
+const MEMBERS = [
+  {
+    badge: "/88x31.png",
+    name: "ZUNDAring",
+    url: "https://zundamon.lives-in-the.cloud",
+    description: "Webring for ZUNDAMON fans"
+  },
+];
+
+const list = document.getElementById("member-list");
+
+MEMBERS.forEach(member => {
+  const row = document.createElement("div");
+  row.className = "member";
+
+  const badge = document.createElement("img");
+  badge.src = member.badge;
+  badge.alt = "";
+
+  const details = document.createElement("div");
+
+  const link = document.createElement("a");
+  link.href = member.url;
+  link.textContent = member.name;
+
+  const desc = document.createElement("p");
+  desc.textContent = member.description;
+
+  details.append(link, desc);
+  row.append(badge, details);
+  list.append(row);
+});
+
+document.querySelectorAll("[data-tab]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("[data-tab]").forEach(tab => {
+      tab.setAttribute("aria-selected", tab === button);
+    });
+
+    ["home", "members", "join", "extra"].forEach(id => {
+      document.getElementById(id).hidden =
+        id !== button.dataset.tab;
+    });
+  });
+});
+
+function cleanSlug(value) {
+  return value
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-zA-Z0-9_-]/g, "") || "your-slug";
+}
+
+const slugInput = document.getElementById("widget-slug");
+const imageWidgetCode = document.getElementById("image-widget-code");
+const textWidgetCode = document.getElementById("text-widget-code");
+const textWidgetPreview = document.getElementById("text-widget-preview");
+
+function makeTextWidget(slug) {
+  const base = "https://zundamon.lives-in-the.cloud/";
+  const previous = base + "?" + encodeURIComponent(slug) + "-previous";
+  const next = base + "?" + encodeURIComponent(slug) + "-next";
+  const random = base + "?random";
+  const home = base;
+
+  const items = [
+    { label: "<", url: previous },
+    { label: "💚 ZUNDA", url: home },
+    { label: "?", url: random },
+    { label: "RING "🏹", url: home },
+    { label: ">", url: next }
+  ];
+
+  return items;
+}
+
+function generateWidgetCodes() {
+  const slug = cleanSlug(slugInput.value);
+  const base = "https://zundamon.lives-in-the.cloud/";
+
+  imageWidgetCode.textContent =
+`<iframe
+  src="${base}?widget&amp;slug=${encodeURIComponent(slug)}"
+  width="400"
+  height="320"
+  style="border:0"
+  title="ZUNDAring widget">
+</iframe>`;
+
+  const items = makeTextWidget(slug);
+
+  textWidgetPreview.replaceChildren();
+
+  items.forEach((item, index) => {
+    const link = document.createElement("a");
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = item.label;
+    textWidgetPreview.append(link);
+  });
+
+  const escapeHTML = value => value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+  const textLinks = items.map(item =>
+    `  <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.label)}</a>`
+  ).join("\n");
+
+  textWidgetCode.textContent =
+`<span style="font-family:Verdana,sans-serif;font-weight:bold;white-space:nowrap;">
+${textLinks}
+</span>`;
+}
+
+slugInput.addEventListener("input", generateWidgetCodes);
+generateWidgetCodes();
+
+async function copyCode(codeElement, button) {
+  try {
+    await navigator.clipboard.writeText(codeElement.textContent);
+    button.textContent = "Copied!";
+    setTimeout(() => button.textContent = "Copy", 1500);
+  } catch {
+    button.textContent = "Copy failed";
+  }
+}
+
+document.getElementById("copy-image").addEventListener("click", event => {
+  copyCode(imageWidgetCode, event.currentTarget);
+});
+
+document.getElementById("copy-text").addEventListener("click", event => {
+  copyCode(textWidgetCode, event.currentTarget);
+});
+
+const pets = [
+  "/zundamon1.png",
+  "/zundamon2.png",
+  "/zundamon3.png"
+];
+
+const pet = document.getElementById("pet");
+const originalPet = pets[Math.floor(Math.random() * pets.length)];
+
+pet.src = originalPet;
+
+let petBusy = false;
+
+function petSurprise() {
+  if (petBusy) return;
+
+  petBusy = true;
+  pet.classList.add("busy");
+  pet.setAttribute("aria-disabled", "true");
+  pet.tabIndex = -1;
+
+  const rect = pet.getBoundingClientRect();
+
+  pet.src = originalPet === "/zundamon1.png"
+    ? "/zundamonblushduck.png"
+    : "/zundamonblush.png";
+
+  pet.classList.remove("jump");
+  void pet.offsetWidth;
+  pet.classList.add("jump");
+
+  for (let i = 0; i < 5; i++) {
+    const heart = document.createElement("span");
+
+    heart.className = "heart";
+    heart.textContent = "♥";
+    heart.setAttribute("aria-hidden", "true");
+
+    heart.style.left =
+      rect.left + rect.width * (0.5 + Math.random() * 0.5) + "px";
+
+    heart.style.top =
+      rect.top + rect.height * Math.random() * 0.25 + "px";
+
+    heart.style.setProperty(
+      "--drift",
+      (Math.random() * 70 - 35) + "px"
+    );
+
+    heart.style.fontSize = (14 + Math.random() * 12) + "px";
+    heart.style.animationDuration = (800 + Math.random() * 400) + "ms";
+
+    document.body.appendChild(heart);
+    heart.addEventListener("animationend", () => heart.remove());
+  }
+
+  setTimeout(() => {
+    pet.src = originalPet;
+    pet.classList.remove("jump", "busy");
+    pet.removeAttribute("aria-disabled");
+    pet.tabIndex = 0;
+    petBusy = false;
+  }, 2000);
+}
+
+pet.addEventListener("click", petSurprise);
+
+pet.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    petSurprise();
+  }
+});
+
+const params = new URLSearchParams(window.location.search);
+const widgetContainer = document.getElementById("widget-container");
+const widgetImage = document.getElementById("widget-image");
+const widgetPress = document.getElementById("widget-press");
+
+function getPixelSize(name) {
+  const value = params.get(name);
+
+  if (value === null || !/^\d+(\.\d+)?$/.test(value)) {
+    return null;
+  }
+
+  const size = Number(value);
+
+  return Number.isFinite(size) && size > 0
+    ? Math.min(size, 5000)
+    : null;
+}
+
+if (params.has("widget")) {
+  document.documentElement.classList.add("widget-mode");
+  document.body.append(widgetContainer);
+
+  const requestedWidth = getPixelSize("width");
+  const requestedHeight = getPixelSize("height");
+
+  if (requestedWidth !== null) {
+    widgetImage.style.width = requestedWidth + "px";
+  }
+
+  if (requestedHeight !== null) {
+    widgetImage.style.height = requestedHeight + "px";
+  }
+
+  const memberSlug = params.get("slug");
+
+  if (memberSlug) {
+    const safeSlug = cleanSlug(memberSlug);
+
+    const areas = document.querySelectorAll(
+      'map[name="image-map"] area'
+    );
+
+    areas.forEach(area => {
+      if (area.alt === "prev") {
+        area.href =
+          "https://zundamon.lives-in-the.cloud/?" +
+          encodeURIComponent(safeSlug) + "-previous";
+      }
+
+      if (area.alt === "next") {
+        area.href =
+          "https://zundamon.lives-in-the.cloud/?" +
+          encodeURIComponent(safeSlug) + "-next";
+      }
+    });
+  }
+}
+
+const widgetAreas = document.querySelectorAll(
+  'map[name="image-map"] area'
+);
+
+const originalCoords = [...widgetAreas].map(area =>
+  area.coords.split(",").map(Number)
+);
+
+function resizeWidgetMap() {
+  if (!widgetImage.naturalWidth || !widgetImage.naturalHeight) return;
+
+  const scaleX = widgetImage.clientWidth / widgetImage.naturalWidth;
+  const scaleY = widgetImage.clientHeight / widgetImage.naturalHeight;
+
+  widgetAreas.forEach((area, index) => {
+    area.coords = originalCoords[index]
+      .map((value, coordinateIndex) =>
+        Math.round(value * (coordinateIndex % 2 === 0 ? scaleX : scaleY))
+      )
+      .join(",");
+  });
+}
+
+function showWidgetPress(area) {
+  const coordinates = area.coords.split(",").map(Number);
+  if (coordinates.length < 4) return;
+
+  const left = Math.min(coordinates[0], coordinates[2]);
+  const top = Math.min(coordinates[1], coordinates[3]);
+  const width = Math.abs(coordinates[2] - coordinates[0]);
+  const height = Math.abs(coordinates[3] - coordinates[1]);
+
+  widgetPress.style.left = left + "px";
+  widgetPress.style.top = top + "px";
+  widgetPress.style.width = width + "px";
+  widgetPress.style.height = height + "px";
+  widgetPress.classList.add("active");
+}
+
+let pressTimeout;
+
+function hideWidgetPress() {
+  clearTimeout(pressTimeout);
+  pressTimeout = setTimeout(() => {
+    widgetPress.classList.remove("active");
+  }, 100);
+}
+
+widgetAreas.forEach(area => {
+  area.addEventListener("pointerdown", () => {
+    clearTimeout(pressTimeout);
+    showWidgetPress(area);
+  });
+
+  area.addEventListener("pointerup", hideWidgetPress);
+  area.addEventListener("pointercancel", hideWidgetPress);
+  area.addEventListener("blur", hideWidgetPress);
+
+  area.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      showWidgetPress(area);
+    }
+  });
+
+  area.addEventListener("keyup", hideWidgetPress);
+});
+
+window.addEventListener("pointerup", hideWidgetPress);
+window.addEventListener("pointercancel", hideWidgetPress);
+window.addEventListener("blur", hideWidgetPress);
+
+widgetImage.addEventListener("load", resizeWidgetMap);
+window.addEventListener("resize", resizeWidgetMap);
+
+if (widgetImage.complete) {
+  resizeWidgetMap();
+}
+
+if ("ResizeObserver" in window) {
+  new ResizeObserver(() => {
+    resizeWidgetMap();
+    widgetPress.classList.remove("active");
+  }).observe(widgetImage);
+}
+</script>
+
+<script>
+var d=document,w="https://tally.so/widgets/embed.js",
+v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():
+d.querySelectorAll("iframe[data-tally-src]:not([src])")
+.forEach(function(e){e.src=e.dataset.tallySrc})};
+
+if("undefined"!=typeof Tally)v();
+else if(d.querySelector('script[src="'+w+'"]')==null){
+var s=d.createElement("script");
+s.src=w;
+s.onload=v;
+s.onerror=v;
+d.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
