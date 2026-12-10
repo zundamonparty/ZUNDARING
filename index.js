@@ -1,127 +1,41 @@
 
-const http = require("http");
+(() => {
+  "use strict";
 
-const HTML = `
-<script
-  data-members="
-    dd urlhere.com
-    thingy here.net
-    andspaces-CAPITALTOO justseperatesbywhitespaceiscasesensitive.org
-  "
-></script>
-`;
+  const script = document.getElementById("thingyformyring");
 
-function getMembers() {
-  const match = HTML.match(/data-members=["']([\s\S]*?)["']/i);
+  if (!script) return;
 
-  if (!match) return [];
+  // Read whitespace-separated ring ID / domain pairs.
+  const values = (script.dataset.members || "").trim().split(/\s+/);
 
-  return match[1]
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-}
-
-const members = getMembers();
-
-function normalizeDomain(domain) {
-  return domain.replace(/^https?:\/\//i, "");
-}
-
-function getTarget(query) {
-  if (!members.length) return null;
-
-  if (query === "random") {
-    return members[Math.floor(Math.random() * members.length)];
+  if (values.length < 2) {
+    console.error("Webring: Invalid data-members format.");
+    return;
   }
 
-  const next = query.match(/^(.+)-next$/);
-  const previous = query.match(/^(.+)-previous$/);
+  const ringID = values[0];
+  const domain = values[1].replace(/^https?:\/\//, "").replace(/\/+$/, "");
+  const base = "https://" + domain + "/";
 
-  if (next || previous) {
-    const slug = (next || previous)[1];
-    const index = members.findIndex((_, i) => {
-      return getSlug(i) === slug;
-    });
+  // Find the image map links.
+  const links = document.querySelectorAll("map area");
 
-    if (index === -1) return null;
+  const destinations = {
+    prev: base + "?" + encodeURIComponent(ringID) + "-previous",
+    rand: base + "?random",
+    next: base + "?" + encodeURIComponent(ringID) + "-next",
+    index: base
+  };
 
-    const direction = next ? 1 : -1;
-    const newIndex = (index + direction + members.length) % members.length;
+  links.forEach(area => {
+    const destination = destinations[area.alt];
 
-    return members[newIndex];
-  }
+    if (!destination) return;
 
-  const index = members.findIndex((_, i) => getSlug(i) === query);
-
-  return index === -1 ? null : members[index];
-}
-
-function getSlug(index) {
-  // Every pair is slug + domain.
-  return members[index * 2] || null;
-}
-
-function getDomain(index) {
-  return members[index * 2 + 1] || null;
-}
-
-// Parse slug/domain pairs.
-const entries = [];
-
-for (let i = 0; i + 1 < members.length; i += 2) {
-  entries.push({
-    slug: members[i],
-    domain: members[i + 1]
-  });
-}
-
-function resolve(query) {
-  if (!entries.length) return null;
-
-  if (query === "random") {
-    return entries[Math.floor(Math.random() * entries.length)];
-  }
-
-  const next = query.match(/^(.+)-next$/);
-  const previous = query.match(/^(.+)-previous$/);
-
-  if (next || previous) {
-    const slug = (next || previous)[1];
-    const index = entries.findIndex(entry => entry.slug === slug);
-
-    if (index === -1) return null;
-
-    const direction = next ? 1 : -1;
-    const newIndex =
-      (index + direction + entries.length) % entries.length;
-
-    return entries[newIndex];
-  }
-
-  return entries.find(entry => entry.slug === query) || null;
-}
-
-http.createServer((req, res) => {
-  const url = new URL(req.url, "http://localhost");
-
-  // Query is everything after ?
-  const query = decodeURIComponent(url.search.slice(1));
-
-  const entry = resolve(query);
-
-  if (!entry) {
-    res.writeHead(404, {
-      "Content-Type": "text/plain"
-    });
-    return res.end("Unknown slug or command.");
-  }
-
-  res.writeHead(302, {
-    Location: "https://" + normalizeDomain(entry.domain)
+    area.href = destination;
+    area.target = "_blank";
+    area.rel = "noopener noreferrer";
   });
 
-  res.end();
-}).listen(3000, () => {
-  console.log("Running at http://localhost:3000");
-});
+})();
